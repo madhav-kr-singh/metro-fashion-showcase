@@ -1,58 +1,69 @@
 import { Button } from "@/components/ui/button";
+import ScrollReveal from "@/components/ScrollReveal";
 import mensSlippers from "@/assets/mens-slippers.jpg";
 import womensSandals from "@/assets/womens-sandals.jpg";
+import productSneakers from "@/assets/product-sneakers.jpg";
+import productFormal from "@/assets/product-formal.jpg";
+import productSandals from "@/assets/product-sandals.jpg";
+import productLoafers from "@/assets/product-loafers.jpg";
 
 const menProducts = [
   {
     id: 1,
-    image: mensSlippers,
-    title: "6 Must Haves",
-    subtitle: "Essentials",
-    tag: "From ₹1,299",
-    cta: "Explore Now"
+    image: productSneakers,
+    title: "Premium Sneakers",
+    subtitle: "Modern athletic design with comfort",
+    tag: "₹2,999",
+    originalPrice: "₹3,999",
+    cta: "Shop Now"
   },
   {
     id: 2,
-    image: mensSlippers,
-    title: "Premium Styles",
-    subtitle: "Collection",
-    tag: "From ₹2,499",
-    cta: "Shop Now"
+    image: productFormal,
+    title: "Formal Oxfords", 
+    subtitle: "Classic business footwear",
+    tag: "₹4,599",
+    originalPrice: "₹5,999", 
+    cta: "Explore"
   },
   {
     id: 3,
     image: mensSlippers,
-    title: "3 Styles",
-    subtitle: "Comfort First",
-    tag: "From ₹999",
-    cta: "Get Yours"
+    title: "Casual Kolhapuris",
+    subtitle: "Handcrafted summer collection",
+    tag: "₹1,299",
+    originalPrice: "₹1,699",
+    cta: "View All"
   }
 ];
 
 const womenProducts = [
   {
-    id: 1,
-    image: womensSandals,
-    title: "Trending Now",
-    subtitle: "Sandals",
-    tag: "From ₹1,599",
-    cta: "Explore"
-  },
-  {
-    id: 2,
-    image: womensSandals,
-    title: "Summer Vibes",
-    subtitle: "Collection",
-    tag: "From ₹1,999",
+    id: 4,
+    image: productSandals,
+    title: "Elegant Sandals",
+    subtitle: "Gold strap summer collection",
+    tag: "₹2,199",
+    originalPrice: "₹2,799",
     cta: "Shop Now"
   },
   {
-    id: 3,
+    id: 5, 
+    image: productLoafers,
+    title: "Casual Loafers",
+    subtitle: "Comfortable everyday shoes",
+    tag: "₹1,899",
+    originalPrice: "₹2,499",
+    cta: "Explore"
+  },
+  {
+    id: 6,
     image: womensSandals,
-    title: "Comfort & Style",
-    subtitle: "Essentials",
-    tag: "From ₹1,299",
-    cta: "Discover"
+    title: "Designer Heels",
+    subtitle: "Perfect for special occasions",
+    tag: "₹3,299",
+    originalPrice: "₹4,199",
+    cta: "View All"
   }
 ];
 
@@ -62,108 +73,118 @@ const CategoryRails = () => {
       <div className="container-custom">
         {/* Men's Section */}
         <div className="mb-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              Shop Men's Slippers
-            </h2>
-            <p className="text-muted-foreground">
-              Discover comfort and style in every step
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Shop Men's Collection
+              </h2>
+              <p className="text-muted-foreground">
+                Discover comfort and style in every step
+              </p>
+            </div>
+          </ScrollReveal>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {menProducts.map((product) => (
-              <div
-                key={product.id}
-                className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card"
-              >
-                <div className="aspect-[4/3] relative overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                
-                <div className="p-6">
-                  <div className="mb-4">
-                    <h3 className="text-xl font-bold text-foreground mb-1">
-                      {product.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {product.subtitle}
-                    </p>
+            {menProducts.map((product, index) => (
+              <ScrollReveal key={product.id} delay={index * 100}>
+                <div className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card hover:-translate-y-2">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs font-medium">
+                      25% OFF
+                    </div>
                   </div>
                   
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-accent bg-accent/10 px-3 py-1 rounded-full">
-                      {product.tag}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    >
-                      {product.cta}
-                    </Button>
+                  <div className="p-6">
+                    <div className="mb-4">
+                      <h3 className="text-xl font-bold text-foreground mb-1">
+                        {product.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm">
+                        {product.subtitle}
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col">
+                        <span className="text-foreground font-bold text-xl">{product.tag}</span>
+                        <span className="text-muted-foreground text-sm line-through">{product.originalPrice}</span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {product.cta}
+                      </Button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Women's Section */}
         <div>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              Shop Women's Sandals
-            </h2>
-            <p className="text-muted-foreground">
-              Step into elegance and comfort
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+                Shop Women's Collection
+              </h2>
+              <p className="text-muted-foreground">
+                Step into elegance and comfort
+              </p>
+            </div>
+          </ScrollReveal>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {womenProducts.map((product) => (
-              <div
-                key={product.id}
-                className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card"
-              >
-                <div className="aspect-[4/3] relative overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                
-                <div className="p-6">
-                  <div className="mb-4">
-                    <h3 className="text-xl font-bold text-foreground mb-1">
-                      {product.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm">
-                      {product.subtitle}
-                    </p>
+            {womenProducts.map((product, index) => (
+              <ScrollReveal key={product.id} delay={index * 100}>
+                <div className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card hover:-translate-y-2">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs font-medium">
+                      30% OFF
+                    </div>
                   </div>
                   
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-accent bg-accent/10 px-3 py-1 rounded-full">
-                      {product.tag}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    >
-                      {product.cta}
-                    </Button>
+                  <div className="p-6">
+                    <div className="mb-4">
+                      <h3 className="text-xl font-bold text-foreground mb-1">
+                        {product.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm">
+                        {product.subtitle}
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col">
+                        <span className="text-foreground font-bold text-xl">{product.tag}</span>
+                        <span className="text-muted-foreground text-sm line-through">{product.originalPrice}</span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {product.cta}
+                      </Button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

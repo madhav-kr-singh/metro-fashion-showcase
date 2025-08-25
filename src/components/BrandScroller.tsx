@@ -1,31 +1,50 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const brands = [
-  { name: "METRO", logo: "METRO" },
-  { name: "Nike", logo: "NIKE" },
-  { name: "Adidas", logo: "ADIDAS" },
-  { name: "Crocs", logo: "CROCS" },
-  { name: "Puma", logo: "PUMA" },
-  { name: "Fila", logo: "FILA" },
-  { name: "Reebok", logo: "REEBOK" },
-  { name: "Skechers", logo: "SKECHERS" },
-  { name: "New Balance", logo: "NEW BALANCE" },
-  { name: "Converse", logo: "CONVERSE" }
+  { name: "METRO", logo: "METRO", color: "bg-gradient-to-r from-blue-500 to-blue-600" },
+  { name: "Nike", logo: "NIKE", color: "bg-gradient-to-r from-orange-500 to-red-500" },
+  { name: "Adidas", logo: "ADIDAS", color: "bg-gradient-to-r from-slate-800 to-slate-900" },
+  { name: "Crocs", logo: "CROCS", color: "bg-gradient-to-r from-yellow-400 to-orange-400" },
+  { name: "Puma", logo: "PUMA", color: "bg-gradient-to-r from-slate-700 to-slate-800" },
+  { name: "Fila", logo: "FILA", color: "bg-gradient-to-r from-red-500 to-red-600" },
+  { name: "Reebok", logo: "REEBOK", color: "bg-gradient-to-r from-red-600 to-orange-500" },
+  { name: "Skechers", logo: "SKECHERS", color: "bg-gradient-to-r from-blue-600 to-indigo-600" },
+  { name: "New Balance", logo: "NEW BALANCE", color: "bg-gradient-to-r from-gray-700 to-gray-800" },
+  { name: "Converse", logo: "CONVERSE", color: "bg-gradient-to-r from-red-500 to-red-700" },
+  { name: "Bata", logo: "BATA", color: "bg-gradient-to-r from-green-500 to-green-600" },
+  { name: "Woodland", logo: "WOODLAND", color: "bg-gradient-to-r from-amber-600 to-orange-600" }
 ];
 
 const BrandScroller = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const brandsPerView = 6;
   const maxIndex = Math.max(0, brands.length - brandsPerView);
+  const [isAutoplay, setIsAutoplay] = useState(true);
+
+  // Auto-scroll functionality
+  useEffect(() => {
+    if (!isAutoplay) return;
+    
+    const interval = setInterval(() => {
+      setCurrentIndex(prev => {
+        if (prev >= maxIndex) return 0;
+        return prev + 1;
+      });
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isAutoplay, maxIndex]);
 
   const scrollLeft = () => {
     setCurrentIndex(Math.max(0, currentIndex - 1));
+    setIsAutoplay(false);
   };
 
   const scrollRight = () => {
     setCurrentIndex(Math.min(maxIndex, currentIndex + 1));
+    setIsAutoplay(false);
   };
 
   return (
@@ -64,9 +83,13 @@ const BrandScroller = () => {
           </div>
 
           {/* Brands Container */}
-          <div className="overflow-hidden">
+          <div 
+            className="overflow-hidden"
+            onMouseEnter={() => setIsAutoplay(false)}
+            onMouseLeave={() => setIsAutoplay(true)}
+          >
             <div
-              className="flex transition-transform duration-500 ease-in-out lg:grid lg:grid-cols-6 lg:gap-6 lg:transform-none gap-4"
+              className="flex transition-transform duration-700 ease-in-out lg:grid lg:grid-cols-6 lg:gap-6 lg:transform-none gap-4"
               style={{
                 transform: `translateX(-${currentIndex * (100 / brandsPerView)}%)`,
               }}
@@ -77,8 +100,9 @@ const BrandScroller = () => {
                   href={`/brands/${brand.name.toLowerCase().replace(/\s+/g, '-')}`}
                   className="flex-shrink-0 w-32 lg:w-auto group"
                 >
-                  <div className="bg-card border border-border rounded-2xl p-6 lg:p-8 text-center hover:shadow-large transition-all duration-300 group-hover:-translate-y-1 h-24 lg:h-28 flex items-center justify-center">
-                    <span className="font-bold text-lg lg:text-xl text-foreground group-hover:text-accent transition-colors">
+                  <div className={`${brand.color} rounded-2xl p-6 lg:p-8 text-center hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-105 h-24 lg:h-28 flex items-center justify-center relative overflow-hidden`}>
+                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                    <span className="font-bold text-lg lg:text-xl text-white relative z-10 group-hover:scale-110 transition-transform duration-300">
                       {brand.logo}
                     </span>
                   </div>

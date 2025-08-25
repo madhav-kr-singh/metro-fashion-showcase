@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import heroShoe from "@/assets/hero-shoe.jpg";
+import heroHandbag from "@/assets/hero-handbag.jpg";
+import heroSmartwatch from "@/assets/hero-smartwatch.jpg";
 
 const slides = [
   {
@@ -16,21 +18,21 @@ const slides = [
   },
   {
     id: 2,
-    image: heroShoe,
-    title: "New Season",
-    subtitle: "COMFORT",
-    description: "Essentials",
+    image: heroHandbag,
+    title: "Luxury",
+    subtitle: "HANDBAGS",
+    description: "Collection",
     cta: "Explore",
-    overlay: "Step into comfort with our premium shoe collection"
+    overlay: "Elevate your style with premium accessories"
   },
   {
     id: 3,
-    image: heroShoe,
-    title: "Premium",
-    subtitle: "QUALITY",
-    description: "Footwear",
+    image: heroSmartwatch,
+    title: "Smart &",
+    subtitle: "STYLISH",
+    description: "Tech Wear",
     cta: "Discover",
-    overlay: "Crafted with precision for the modern lifestyle"
+    overlay: "Where technology meets fashion"
   }
 ];
 

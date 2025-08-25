@@ -81,6 +81,11 @@
     --space-2xl: 3rem;
     --space-3xl: 4rem;
     
+    /* Animation variables */
+    --animation-fast: 200ms;
+    --animation-normal: 300ms;
+    --animation-slow: 500ms;
+    
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
