@@ -51,16 +51,16 @@ const Footer = () => {
   };
 
   const socialLinks = [
-    { icon: Facebook, href: "https://facebook.com/metroshoes", label: "Facebook" },
-    { icon: Twitter, href: "https://twitter.com/metroshoes", label: "Twitter" },
-    { icon: Instagram, href: "https://instagram.com/metroshoesindia", label: "Instagram" },
-    { icon: Youtube, href: "https://youtube.com/metroshoes", label: "YouTube" }
+    { icon: Facebook, href: "", label: "Facebook" },
+    { icon: Twitter, href: "", label: "Twitter" },
+    { icon: Instagram, href: "", label: "Instagram" },
+    { icon: Youtube, href: "", label: "YouTube" }
   ];
 
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-white text-black">
       {/* Payment Partners */}
-      <div className="border-b border-primary-foreground/10">
+      {/* <div className="border-b border-primary-foreground/10">
         <div className="container-custom py-6">
           <div className="text-center">
             <h3 className="text-sm font-medium mb-4 text-primary-foreground/80">
@@ -78,7 +78,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Footer Content */}
       <div className="container-custom py-16">
@@ -91,7 +91,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                    className="text-sm text-black-foreground/80 hover:text-primary-foreground transition-colors"
                   >
                     {link.label}
                   </a>
@@ -108,7 +108,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                    className="text-sm text-black-foreground/80 hover:text-primary-foreground transition-colors"
                   >
                     {link.label}
                   </a>
@@ -125,7 +125,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                    className="text-sm text-black-foreground/80 hover:text-primary-foreground transition-colors"
                   >
                     {link.label}
                   </a>
@@ -142,7 +142,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                    className="text-sm text-black-foreground/80 hover:text-primary-foreground transition-colors"
                   >
                     {link.label}
                   </a>
@@ -156,33 +156,33 @@ const Footer = () => {
         <div className="mt-16 pt-8 border-t border-primary-foreground/10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div className="flex items-start space-x-3">
-              <MapPin className="h-5 w-5 mt-1 text-primary-foreground/60" />
+              <MapPin className="h-5 w-5 mt-1 text-black-foreground/60" />
               <div>
                 <h4 className="font-medium mb-1">Head Office</h4>
-                <p className="text-sm text-primary-foreground/80">
-                  Metro Shoes Ltd.<br />
-                  Mumbai, Maharashtra 400001<br />
+                <p className="text-sm text-black-foreground/80">
+                  ZaySoo Ltd.<br />
+                  New Delhi<br />
                   India
                 </p>
               </div>
             </div>
             <div className="flex items-start space-x-3">
-              <Phone className="h-5 w-5 mt-1 text-primary-foreground/60" />
+              <Phone className="h-5 w-5 mt-1 text-black-foreground/60" />
               <div>
                 <h4 className="font-medium mb-1">Customer Care</h4>
-                <p className="text-sm text-primary-foreground/80">
+                <p className="text-sm text-black-foreground/80">
                   +91 1800-XXX-XXXX<br />
                   Mon-Sat: 9 AM - 7 PM
                 </p>
               </div>
             </div>
             <div className="flex items-start space-x-3">
-              <Mail className="h-5 w-5 mt-1 text-primary-foreground/60" />
+              <Mail className="h-5 w-5 mt-1 text-black-foreground/60" />
               <div>
                 <h4 className="font-medium mb-1">Email Support</h4>
-                <p className="text-sm text-primary-foreground/80">
-                  support@metroshoes.com<br />
-                  orders@metroshoes.com
+                <p className="text-sm text-black-foreground/80">
+                  support.com<br />
+                  orders.com
                 </p>
               </div>
             </div>
@@ -196,9 +196,9 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Logo and Copyright */}
             <div className="flex items-center space-x-6">
-              <div className="text-2xl font-bold">METRO</div>
-              <p className="text-sm text-primary-foreground/60">
-                © {currentYear} Metro Shoes. All rights reserved.
+              <div className="text-2xl font-bold">ZaySoo</div>
+              <p className="text-sm text-black-foreground/60">
+                © {currentYear} ZaySoo. All rights reserved.
               </p>
             </div>
 
@@ -207,7 +207,7 @@ const Footer = () => {
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
-                  href={social.href}
+                  // href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"

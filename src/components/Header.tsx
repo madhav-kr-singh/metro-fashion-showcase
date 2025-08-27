@@ -24,7 +24,7 @@ const Header = () => {
       isScrolled ? "shadow-medium backdrop-blur-md bg-background/95" : "bg-background"
     )}>
       {/* Announcement Bar */}
-      <div className="bg-secondary border-b border-border">
+      {/* <div className="bg-secondary border-b border-border">
         <div className="container-custom">
           <div className="flex items-center justify-center py-2 text-xs text-muted-foreground">
             <span className="hidden sm:inline">Welcome to Metro Shoes | </span>
@@ -32,7 +32,7 @@ const Header = () => {
             <span className="hidden sm:inline"> | Store Locator / Login</span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Header */}
       <div className="bg-background border-b border-border">
@@ -51,7 +51,7 @@ const Header = () => {
             {/* Logo */}
             <div className="flex-shrink-0">
               <a href="/" className="text-2xl font-bold text-primary">
-                METRO
+              ZaySoo
               </a>
             </div>
 
@@ -64,8 +64,8 @@ const Header = () => {
                   className="text-sm font-medium text-foreground hover:text-accent transition-fast relative group"
                 >
                   {item}
-                  {item === 'Sale' && (
-                    <span className="absolute -top-1 -right-2 bg-destructive text-destructive-foreground text-xs px-1 rounded">
+                  {/* {item === 'Sale' && (
+                    <span className="absolute -top-1 -right-3 bg-destructive text-destructive-foreground text-xs px-1 rounded">
                       %
                     </span>
                   )}
@@ -73,7 +73,7 @@ const Header = () => {
                     <span className="absolute -top-1 -right-2 bg-accent text-accent-foreground text-xs px-1 rounded">
                       •
                     </span>
-                  )}
+                  )} */}
                 </a>
               ))}
             </nav>
@@ -112,9 +112,9 @@ const Header = () => {
                 </Button>
                 <Button variant="ghost" size="icon" className="relative">
                   <ShoppingBag className="h-5 w-5" />
-                  <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                  {/* <span className="absolute -top-1 -right-0 bg-accent text-accent-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center">
                     2
-                  </span>
+                  </span> */}
                 </Button>
               </div>
 
@@ -122,7 +122,7 @@ const Header = () => {
               <Button variant="ghost" size="icon" className="lg:hidden relative">
                 <ShoppingBag className="h-5 w-5" />
                 <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs rounded-full h-4 w-4 flex items-center justify-center">
-                  2
+                  
                 </span>
               </Button>
             </div>

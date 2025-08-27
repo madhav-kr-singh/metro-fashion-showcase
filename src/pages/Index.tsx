@@ -19,9 +19,8 @@ const Index = () => {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            "name": "Metro Shoes",
-            "url": "https://metroshoes.com",
-            "logo": "https://metroshoes.com/logo.png",
+            "name": "ZaySoo Shoes",
+           
             "description": "Premium footwear retailer in India with 600+ stores",
             "foundingDate": "1955",
             "contactPoint": {
@@ -30,9 +29,7 @@ const Index = () => {
               "contactType": "customer service"
             },
             "sameAs": [
-              "https://facebook.com/metroshoes",
-              "https://instagram.com/metroshoesindia",
-              "https://twitter.com/metroshoes"
+             
             ]
           })
         }}
@@ -57,7 +54,7 @@ const Index = () => {
           <SeasonsBest />
           <CampaignBanner />
           <InstagramSection />
-          <SEOSection />
+          {/* <SEOSection /> */}
         </div>
       </main>
       

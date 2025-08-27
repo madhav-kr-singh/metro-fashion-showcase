@@ -1,134 +1,181 @@
-import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import React, { useEffect, useRef } from 'react';
 
-const brands = [
-  { name: "METRO", logo: "METRO", color: "bg-gradient-to-r from-blue-500 to-blue-600" },
-  { name: "Nike", logo: "NIKE", color: "bg-gradient-to-r from-orange-500 to-red-500" },
-  { name: "Adidas", logo: "ADIDAS", color: "bg-gradient-to-r from-slate-800 to-slate-900" },
-  { name: "Crocs", logo: "CROCS", color: "bg-gradient-to-r from-yellow-400 to-orange-400" },
-  { name: "Puma", logo: "PUMA", color: "bg-gradient-to-r from-slate-700 to-slate-800" },
-  { name: "Fila", logo: "FILA", color: "bg-gradient-to-r from-red-500 to-red-600" },
-  { name: "Reebok", logo: "REEBOK", color: "bg-gradient-to-r from-red-600 to-orange-500" },
-  { name: "Skechers", logo: "SKECHERS", color: "bg-gradient-to-r from-blue-600 to-indigo-600" },
-  { name: "New Balance", logo: "NEW BALANCE", color: "bg-gradient-to-r from-gray-700 to-gray-800" },
-  { name: "Converse", logo: "CONVERSE", color: "bg-gradient-to-r from-red-500 to-red-700" },
-  { name: "Bata", logo: "BATA", color: "bg-gradient-to-r from-green-500 to-green-600" },
-  { name: "Woodland", logo: "WOODLAND", color: "bg-gradient-to-r from-amber-600 to-orange-600" }
+interface Brand {
+  name: string;
+  logo: string;
+  color: string;
+}
+
+const brands: Brand[] = [
+  { name: "METRO", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Metro_AG_logo_2018.svg/2560px-Metro_AG_logo_2018.svg.png", color: "bg-gradient-to-r from-blue-500 to-blue-600" },
+  { name: "Nike", logo: "https://logos-world.net/wp-content/uploads/2020/04/Nike-Logo.png", color: "bg-gradient-to-r from-orange-500 to-red-500" },
+  { name: "Adidas", logo: "https://logos-world.net/wp-content/uploads/2020/04/Adidas-Logo.png", color: "bg-gradient-to-r from-slate-800 to-slate-900" },
+  { name: "Crocs", logo: "https://logos-world.net/wp-content/uploads/2020/11/Crocs-Logo.png", color: "bg-gradient-to-r from-yellow-400 to-orange-400" },
+  { name: "Puma", logo: "https://logos-world.net/wp-content/uploads/2020/04/Puma-Logo.png", color: "bg-gradient-to-r from-slate-700 to-slate-800" },
+  { name: "Fila", logo: "https://logos-world.net/wp-content/uploads/2021/03/Fila-Logo.png", color: "bg-gradient-to-r from-red-500 to-red-600" },
+  { name: "Reebok", logo: "https://logos-world.net/wp-content/uploads/2020/04/Reebok-Logo.png", color: "bg-gradient-to-r from-red-600 to-orange-500" },
+  { name: "Skechers", logo: "https://logos-world.net/wp-content/uploads/2021/02/Skechers-Logo.png", color: "bg-gradient-to-r from-blue-600 to-indigo-600" },
+  { name: "New Balance", logo: "https://logos-world.net/wp-content/uploads/2020/04/New-Balance-Logo.png", color: "bg-gradient-to-r from-gray-700 to-gray-800" },
+  { name: "Converse", logo: "https://logos-world.net/wp-content/uploads/2020/04/Converse-Logo.png", color: "bg-gradient-to-r from-red-500 to-red-700" },
+  { name: "Bata", logo: "https://e7.pngegg.com/pngimages/607/248/png-clipart-logo-brand-font-product-bata-shoes-text-logo.png", color: "bg-gradient-to-r from-green-500 to-green-600" },
+  { name: "Woodland", logo: "https://www.woodlandworldwide.com/on/demandware.static/-/Sites-woodland-master/default/dw3c2b3c32/images/logo.png", color: "bg-gradient-to-r from-amber-600 to-orange-600" },
+  { name: "Zara", logo: "https://logos-world.net/wp-content/uploads/2020/05/Zara-Logo.png", color: "bg-gradient-to-r from-black to-gray-800" },
+  { name: "H&M", logo: "https://logos-world.net/wp-content/uploads/2020/04/HM-Logo.png", color: "bg-gradient-to-r from-red-500 to-pink-500" },
+  { name: "Uniqlo", logo: "https://logos-world.net/wp-content/uploads/2020/04/Uniqlo-Logo.png", color: "bg-gradient-to-r from-red-600 to-red-700" }
 ];
 
-const BrandScroller = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const brandsPerView = 6;
-  const maxIndex = Math.max(0, brands.length - brandsPerView);
-  const [isAutoplay, setIsAutoplay] = useState(true);
+const BrandMarquee: React.FC = () => {
+  const marqueeRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll functionality
   useEffect(() => {
-    if (!isAutoplay) return;
-    
-    const interval = setInterval(() => {
-      setCurrentIndex(prev => {
-        if (prev >= maxIndex) return 0;
-        return prev + 1;
-      });
-    }, 3000);
+    const marqueeElement = marqueeRef.current;
+    if (!marqueeElement) return;
 
-    return () => clearInterval(interval);
-  }, [isAutoplay, maxIndex]);
-
-  const scrollLeft = () => {
-    setCurrentIndex(Math.max(0, currentIndex - 1));
-    setIsAutoplay(false);
-  };
-
-  const scrollRight = () => {
-    setCurrentIndex(Math.min(maxIndex, currentIndex + 1));
-    setIsAutoplay(false);
-  };
+    // Set CSS custom property for animation duration based on number of brands
+    const brandCount = brands.length;
+    marqueeElement.style.setProperty('--brand-count', brandCount.toString());
+  }, []);
 
   return (
-    <section className="py-16 lg:py-20">
-      <div className="container-custom">
+    <section className="bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
             Shop by Brands
           </h2>
-          <p className="text-muted-foreground">
-            Discover your favorite footwear brands
+          <p className="text-gray-600 text-lg">
+            Discover your favorite footwear and fashion brands
           </p>
         </div>
 
-        <div className="relative">
-          {/* Navigation Buttons */}
-          <div className="hidden lg:block">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={scrollLeft}
-              disabled={currentIndex === 0}
-              className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 z-10 bg-background shadow-medium"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={scrollRight}
-              disabled={currentIndex >= maxIndex}
-              className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 z-10 bg-background shadow-medium"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </div>
-
-          {/* Brands Container */}
-          <div 
-            className="overflow-hidden"
-            onMouseEnter={() => setIsAutoplay(false)}
-            onMouseLeave={() => setIsAutoplay(true)}
-          >
-            <div
-              className="flex transition-transform duration-700 ease-in-out lg:grid lg:grid-cols-6 lg:gap-6 lg:transform-none gap-4"
-              style={{
-                transform: `translateX(-${currentIndex * (100 / brandsPerView)}%)`,
-              }}
-            >
-              {brands.map((brand, index) => (
+        {/* Marquee Container */}
+        <div 
+          ref={marqueeRef}
+          className="relative overflow-hidden bg-white rounded-3xl shadow-lg p-6"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)'
+          }}
+        >
+          {/* Marquee Content */}
+          <div className="marquee-track flex space-x-8 animate-marquee">
+            {/* First set of brands */}
+            {brands.map((brand, index) => (
+              <div
+                key={`first-${index}`}
+                className="brand-container flex-shrink-0"
+              >
                 <a
-                  key={index}
                   href={`/brands/${brand.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="flex-shrink-0 w-32 lg:w-auto group"
+                  className="block group"
                 >
-                  <div className={`${brand.color} rounded-2xl p-6 lg:p-8 text-center hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-105 h-24 lg:h-28 flex items-center justify-center relative overflow-hidden`}>
-                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
-                    <span className="font-bold text-lg lg:text-xl text-white relative z-10 group-hover:scale-110 transition-transform duration-300">
-                      {brand.logo}
-                    </span>
+                  <div 
+                    className={`${brand.color} rounded-2xl p-6 lg:p-8 text-center hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-105 h-20 lg:h-24 w-32 lg:w-40 flex items-center justify-center relative overflow-hidden cursor-pointer`}
+                  >
+                    {/* Hover overlay */}
+                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-2xl"></div>
+                    
+                    {/* Brand logo image */}
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      <img
+                        src={brand.logo}
+                        alt={brand.name}
+                        className="max-h-12 object-contain filter brightness-0 invert"
+                        onError={(e) => {
+                          // Fallback to text if image fails to load
+                          e.currentTarget.style.display = 'none';
+                          const fallback = document.createElement('span');
+                          fallback.className = 'font-bold text-sm lg:text-base text-white relative z-10 group-hover:scale-110 transition-transform duration-300 tracking-wide';
+                          fallback.textContent = brand.name;
+                          e.currentTarget.parentNode.appendChild(fallback);
+                        }}
+                      />
+                    </div>
                   </div>
                 </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Mobile Scroll Indicators */}
-          <div className="lg:hidden flex justify-center mt-6 space-x-2">
-            {Array.from({ length: Math.ceil(brands.length / 2) }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index * 2)}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  Math.floor(currentIndex / 2) === index
-                    ? "bg-accent"
-                    : "bg-border"
-                }`}
-              />
+              </div>
+            ))}
+            
+            {/* Duplicate set for seamless loop */}
+            {brands.map((brand, index) => (
+              <div
+                key={`duplicate-${index}`}
+                className="brand-container flex-shrink-0"
+              >
+                <a
+                  href={`/brands/${brand.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  className="block group"
+                >
+                  <div 
+                    className={`${brand.color} rounded-2xl p-6 lg:p-8 text-center hover:shadow-2xl transition-all duration-500 group-hover:-translate-y-2 group-hover:scale-105 h-20 lg:h-24 w-32 lg:w-40 flex items-center justify-center relative overflow-hidden cursor-pointer`}
+                  >
+                    {/* Hover overlay */}
+                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-2xl"></div>
+                    
+                    {/* Brand logo image */}
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      <img
+                        src={brand.logo}
+                        alt={brand.name}
+                        className="max-h-12 object-contain filter brightness-0 invert"
+                        onError={(e) => {
+                          // Fallback to text if image fails to load
+                          e.currentTarget.style.display = 'none';
+                          const fallback = document.createElement('span');
+                          fallback.className = 'font-bold text-sm lg:text-base text-white relative z-10 group-hover:scale-110 transition-transform duration-300 tracking-wide';
+                          fallback.textContent = brand.name;
+                          e.currentTarget.parentNode.appendChild(fallback);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </a>
+              </div>
             ))}
           </div>
         </div>
+
+        {/* Optional: Pause on hover indicator */}
+        <div className="text-center mt-6">
+          <p className="text-sm text-gray-500">
+            Hover over brands to pause scrolling
+          </p>
+        </div>
       </div>
+
+      <style >{`
+        @keyframes marquee {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+
+        .animate-marquee {
+          animation: marquee 10s linear infinite;
+        }
+
+        .marquee-track:hover {
+          animation-play-state: paused;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+          .animate-marquee {
+            animation-duration: 10s;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .animate-marquee {
+            animation-duration: 4s;
+          }
+        }
+      `}</style>
     </section>
   );
 };
 
-export default BrandScroller;
+export default BrandMarquee;

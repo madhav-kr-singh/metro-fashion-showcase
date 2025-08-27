@@ -8,31 +8,32 @@ import heroSmartwatch from "@/assets/hero-smartwatch.jpg";
 
 const slides = [
   {
-    id: 1,
-    image: heroShoe,
-    title: "Introducing the",
-    subtitle: "LIGHTWEIGHT",
-    description: "Collection",
-    cta: "Shop Now",
-    overlay: "Perfect blend of comfort and style for everyday wear"
+    "id": 1,
+    "image": "https://ik.imagekit.io/06lzi1146/of-a-white-and-pink-jacket-hanging-on-a-wall-with-copy-space-with-copy-space-free-photo.jpg?updatedAt=1756280694533",
+    "title": "Luxury",
+    "subtitle": "OUTERWEAR",
+    "description": "Premium Jackets",
+    "cta": "Explore",
+    "overlay": "Elevate your style with premium statement pieces"
   },
   {
-    id: 2,
-    image: heroHandbag,
-    title: "Luxury",
-    subtitle: "HANDBAGS",
-    description: "Collection",
-    cta: "Explore",
-    overlay: "Elevate your style with premium accessories"
+    "id": 2,
+    "image": "https://ik.imagekit.io/06lzi1146/of-a-spoon-with-white-powder-on-a-vibrant-blue-background-with-copy-space-free-photo.jpg?updatedAt=1756280694565",
+    "title": "Fresh & Minimal",
+    "subtitle": "ESSENTIALS",
+    "description": "Everyday Collection",
+    "cta": "Shop Now",
+    "overlay": "Perfect blend of comfort and style for daily wear"
   },
+
   {
-    id: 3,
-    image: heroSmartwatch,
-    title: "Smart &",
-    subtitle: "STYLISH",
-    description: "Tech Wear",
-    cta: "Discover",
-    overlay: "Where technology meets fashion"
+    "id": 3,
+    "image": "https://ik.imagekit.io/06lzi1146/ChatGPT%20Image%20Aug%2027,%202025,%2003_09_06%20PM.png",
+    "title": "Sneaker Drop",
+    "subtitle": "LIGHTWEIGHT",
+    "description": "Footwear Collection",
+    "cta": "Discover",
+    "overlay": "Comfort and streetwear style redefined"
   }
 ];
 
@@ -55,7 +56,7 @@ const HeroCarousel = () => {
   useEffect(() => {
     if (!isAutoplay) return;
     
-    const timer = setInterval(nextSlide, 5000);
+    const timer = setInterval(nextSlide, 3000);
     return () => clearInterval(timer);
   }, [isAutoplay]);
 

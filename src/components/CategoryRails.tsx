@@ -10,6 +10,26 @@ import productLoafers from "@/assets/product-loafers.jpg";
 const menProducts = [
   {
     id: 1,
+    image: "https://ik.imagekit.io/06lzi1146/image1.webp?updatedAt=1756280694449",
+    title: "The Roadster Leather Jacket",
+    subtitle: "Full-grain leather with plush polyester lining",
+    tag: "₹12,999",
+    originalPrice: "₹17,499",
+    cta: "Shop Now",
+    link: "https://thursdayboots.com/products/mens-roadster-leather-jacket-black-coffee"
+  },
+  {
+    id: 2,
+    image: "https://ik.imagekit.io/06lzi1146/1024x1024-Men-Jacket-Roadster-BlackCoffee-102221-1_1024x1024.jpg?updatedAt=1756280694489",
+    title: "Waxed Canvas Field Jacket",
+    subtitle: "Water-resistant waxed cotton with flannel lining",
+    tag: "₹10,499",
+    originalPrice: "₹14,999",
+    cta: "Explore",
+    link: "https://thursdayboots.com/products/mens-waxed-canvas-field-jacket-khaki"
+  },
+  {
+    id: 1,
     image: productSneakers,
     title: "Premium Sneakers",
     subtitle: "Modern athletic design with comfort",
@@ -17,24 +37,16 @@ const menProducts = [
     originalPrice: "₹3,999",
     cta: "Shop Now"
   },
-  {
-    id: 2,
-    image: productFormal,
-    title: "Formal Oxfords", 
-    subtitle: "Classic business footwear",
-    tag: "₹4,599",
-    originalPrice: "₹5,999", 
-    cta: "Explore"
-  },
-  {
-    id: 3,
-    image: mensSlippers,
-    title: "Casual Kolhapuris",
-    subtitle: "Handcrafted summer collection",
-    tag: "₹1,299",
-    originalPrice: "₹1,699",
-    cta: "View All"
-  }
+  // {
+  //   id: 2,
+  //   image: productFormal,
+  //   title: "Formal Oxfords", 
+  //   subtitle: "Classic business footwear",
+  //   tag: "₹4,599",
+  //   originalPrice: "₹5,999", 
+  //   cta: "Explore"
+  // },
+ 
 ];
 
 const womenProducts = [
@@ -131,7 +143,7 @@ const CategoryRails = () => {
         </div>
 
         {/* Women's Section */}
-        <div>
+        {/* <div>
           <ScrollReveal>
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -187,7 +199,7 @@ const CategoryRails = () => {
               </ScrollReveal>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
