@@ -63,7 +63,7 @@ const HeroCarousel = () => {
   return (
     <section 
       className="relative h-[320px] md:h-[420px] lg:h-[600px] overflow-hidden"
-      onMouseEnter={() => setIsAutoplay(false)}
+      // onMouseEnter={() => setIsAutoplay(false)}
       onMouseLeave={() => setIsAutoplay(true)}
       role="region"
       aria-roledescription="carousel"
@@ -102,7 +102,7 @@ const HeroCarousel = () => {
                     <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-2 text-balance">
                       {slide.title}
                     </h1>
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-accent mb-2 text-balance">
+                    <h2 className="text-3xl md:text-5xl lg:text-6xl font-black text-accent mb-2 text-balance">
                       {slide.subtitle}
                     </h2>
                     <p className="text-2xl md:text-3xl lg:text-4xl font-light text-muted-foreground mb-8 text-balance">

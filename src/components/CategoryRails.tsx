@@ -99,8 +99,8 @@ const CategoryRails = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {menProducts.map((product, index) => (
               <ScrollReveal key={product.id} delay={index * 100}>
-                <div className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card hover:-translate-y-2">
-                  <div className="aspect-[4/3] relative overflow-hidden">
+                <div className="group relative overflow-hidden rounded-2xl shadow-soft hover:shadow-large transition-all duration-500 bg-card hover:-translate-y-2 cursor-pointer ">
+                  <div className="aspect-[4/3] relative overflow-hidden ">
                     <img
                       src={product.image}
                       alt={product.title}
